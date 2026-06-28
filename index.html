@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WordWise</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="style.css" />
+  <meta name="theme-color" content="#2563eb" />
+</head>
+<body>
+  <header class="hero">
+    <h1>📚 WordWise</h1>
+    <p>Meanings, useful word links, origins, root clues and your own sentences.</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <label for="wordInput">Search a word</label>
+      <div class="search-row">
+        <input id="wordInput" placeholder="e.g. benevolent" autocomplete="off" />
+        <button id="searchBtn">Search</button>
+      </div>
+      <p id="status"></p>
+    </section>
+
+    <section id="resultCard" class="card hidden">
+      <div class="top-row">
+        <div>
+          <h2 id="wordTitle"></h2>
+          <p id="pronunciation"></p>
+        </div>
+        <button id="audioBtn" class="round hidden">🔊</button>
+      </div>
+
+      <div class="grid">
+        <div class="mini-card">
+          <h3>📖 Meaning</h3>
+          <p><strong>Type:</strong> <span id="partOfSpeech"></span></p>
+          <p id="definition"></p>
+          <p id="otherMeanings"></p>
+        </div>
+
+        <div class="mini-card">
+          <h3>😊 Explain simply</h3>
+          <p id="simpleExplain"></p>
+        </div>
+      </div>
+
+      <div class="mini-card">
+        <h3>📚 Word Links</h3>
+        <p><strong>Synonyms</strong></p>
+        <div id="synonyms" class="chips"></div>
+        <p><strong>Antonyms</strong></p>
+        <div id="antonyms" class="chips"></div>
+        <p><strong>Related words</strong></p>
+        <div id="relatedWords" class="chips"></div>
+        <p class="hint">Synonyms mean almost the same thing. Related words are connected, but do not necessarily mean the same thing.</p>
+      </div>
+
+      <div class="mini-card">
+        <h3>🌍 Word Origin</h3>
+        <div id="origin"></div>
+      </div>
+
+      <div class="mini-card">
+        <h3>🧩 Root Explorer</h3>
+        <div id="rootExplorer"></div>
+      </div>
+
+      <div class="mini-card">
+        <h3>✍️ My own sentences</h3>
+        <textarea id="sentenceInput" placeholder="Write your own sentence using this word..."></textarea>
+        <button id="addSentenceBtn">Add sentence</button>
+        <ul id="sentenceList"></ul>
+      </div>
+
+      <label for="notes">Notes</label>
+      <textarea id="notes" placeholder="Teacher notes, spelling reminders, or where you saw the word..."></textarea>
+
+      <label class="check">
+        <input type="checkbox" id="favourite" />
+        ⭐ Favourite this word
+      </label>
+
+      <button id="saveBtn">Save to My Word Book</button>
+    </section>
+
+    <section class="card">
+      <div class="top-row">
+        <h2>My Word Book</h2>
+        <span id="count" class="pill">0 words</span>
+      </div>
+
+      <input id="filterInput" placeholder="Search saved words..." />
+      <div id="letters" class="letters"></div>
+      <ul id="savedWords"></ul>
+    </section>
+  </main>
+
+  <footer>
+    Saved words work offline. New searches need internet.
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
